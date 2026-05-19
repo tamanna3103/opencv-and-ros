@@ -33,9 +33,6 @@ def analyze_arena(input_image):
     # WRITE YOUR LOGIC BELOW
     height, width = image.shape[:2]
 
-    # The supplied arena images are generated with a 40 px margin and 80 px cells.
-    # This is more reliable than searching for the biggest white contour, because
-    # individual white checkerboard cells are separate contours.
     margin = 40
     cell_size = 80
     grid_size = int(round((min(height, width) - 2 * margin) / cell_size))
