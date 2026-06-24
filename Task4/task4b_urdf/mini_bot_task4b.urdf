@@ -1,0 +1,357 @@
+<?xml version="1.0"?>
+<robot name="line_follower">
+
+  
+  <material name="blue">
+    <color rgba="0.1 0.3 0.8 1"/>
+  </material>
+
+  <material name="black">
+    <color rgba="0.05 0.05 0.05 1"/>
+  </material>
+
+  <material name="gray">
+    <color rgba="0.5 0.5 0.5 1"/>
+  </material>
+
+  <material name="red">
+    <color rgba="1.0 0.05 0.05 1"/>
+  </material>
+
+  <material name="green">
+    <color rgba="0.05 1.0 0.05 1"/>
+  </material>
+
+
+  <!-- Main rectangular chassis -->
+  <link name="base_link">
+
+    <visual>
+      <geometry>
+        <box size="0.22 0.18 0.06"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.22 0.18 0.06"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="1.5"/>
+      <inertia
+        ixx="0.004500"
+        ixy="0"
+        ixz="0"
+        iyy="0.006500"
+        iyz="0"
+        izz="0.010100"/>
+    </inertial>
+
+  </link>
+
+
+  <!-- Left rear drive wheel -->
+  <link name="left_wheel_link">
+
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.02"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.02"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.4"/>
+      <inertia
+        ixx="0.000173"
+        ixy="0"
+        ixz="0"
+        iyy="0.000320"
+        iyz="0"
+        izz="0.000173"/>
+    </inertial>
+
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="-0.06 0.10 -0.03" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <dynamics damping="0.1" friction="0.0"/>
+  </joint>
+
+
+  <!-- Right rear drive wheel -->
+  <link name="right_wheel_link">
+
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.02"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.02"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.4"/>
+      <inertia
+        ixx="0.000173"
+        ixy="0"
+        ixz="0"
+        iyy="0.000320"
+        iyz="0"
+        izz="0.000173"/>
+    </inertial>
+
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="-0.06 -0.10 -0.03" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <dynamics damping="0.1" friction="0.0"/>
+  </joint>
+
+
+  <!-- Front caster wheel -->
+  <link name="caster_link">
+
+    <visual>
+      <geometry>
+        <sphere radius="0.025"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <sphere radius="0.025"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.1"/>
+      <inertia
+        ixx="0.000025"
+        ixy="0"
+        ixz="0"
+        iyy="0.000025"
+        iyz="0"
+        izz="0.000025"/>
+    </inertial>
+
+  </link>
+
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_link"/>
+    <origin xyz="0.07 0 -0.045" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- Front board containing four IR sensors -->
+  <link name="ir_sensor_array_link">
+
+    <visual>
+      <geometry>
+        <box size="0.025 0.16 0.008"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+
+    <!-- far right -->
+    <visual>
+      <origin xyz="0.013 -0.06 -0.002" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.006" length="0.003"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <!--middle right -->
+    <visual>
+      <origin xyz="0.013 -0.02 -0.002" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.006" length="0.003"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <!--middle left -->
+    <visual>
+      <origin xyz="0.013 0.02 -0.002" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.006" length="0.003"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <!--far left -->
+    <visual>
+      <origin xyz="0.013 0.06 -0.002" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.006" length="0.003"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.025 0.16 0.008"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.08"/>
+      <inertia
+        ixx="0.000171"
+        ixy="0"
+        ixz="0"
+        iyy="0.000004"
+        iyz="0"
+        izz="0.000175"/>
+    </inertial>
+
+  </link>
+
+  <joint name="ir_sensor_array_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="ir_sensor_array_link"/>
+    <origin xyz="0.115 0 0.035" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- Red LED -->
+  <link name="red_led_link">
+
+    <visual>
+      <geometry>
+        <cylinder radius="0.008" length="0.006"/>
+      </geometry>
+      <material name="red"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <cylinder radius="0.008" length="0.006"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.005"/>
+      <inertia
+        ixx="0.000000096"
+        ixy="0"
+        ixz="0"
+        iyy="0.000000096"
+        iyz="0"
+        izz="0.000000160"/>
+    </inertial>
+
+  </link>
+
+  <joint name="red_led_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="red_led_link"/>
+    <origin xyz="0 0.03 0.033" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- Green LED -->
+  <link name="green_led_link">
+
+    <visual>
+      <geometry>
+        <cylinder radius="0.008" length="0.006"/>
+      </geometry>
+      <material name="green"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <cylinder radius="0.008" length="0.006"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="0.005"/>
+      <inertia
+        ixx="0.000000096"
+        ixy="0"
+        ixz="0"
+        iyy="0.000000096"
+        iyz="0"
+        izz="0.000000160"/>
+    </inertial>
+
+  </link>
+
+  <joint name="green_led_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="green_led_link"/>
+    <origin xyz="0 -0.03 0.033" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- LOGIC DESCRIPTION : I have designed the urdf of a line following bot similar to the one i have already designed during toq . Here i have simply used rectangular chasis in my bot though in toq it was octagon chasis keeping rest things same as toq . Here also 4 ir sensors has been attached at the front side 2 farthest left right then the other two in left nd right side . then the two wheels shown using black colour has been attached in the back side at distance of 0.20 m using CONTINUOS joint and one front caster wheel in gray color using FIXED joint . Then i have also used two leds here : red for obstacle on left and green for obstacle on right . And i have assumed chasis mass to be approx 1.5kg here then chasis dimensions taken to be 22*18*6cm that is within the 25cm limit as per in toq . Then finally visual tags used for appearance , and colllision tag is used for the detection of physical contact and inertial contains mass and inertia for gaebo physics realistic for proper stimulation in rviz nd gazebo . Also friction has been considered here too as per i have considered in toq for the stability in realistic enironment in the wheels-->
+  
+ <!-- for friction setting -task4b -->
+  <gazebo reference="left_wheel_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+  </gazebo>
+
+  <gazebo reference="right_wheel_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+  </gazebo>
+
+  <gazebo reference="caster_link">
+    <mu1>0.05</mu1>
+    <mu2>0.05</mu2>
+  </gazebo>
+
+  <!-- Gazebo differentialdrive plugin -->
+  <gazebo>
+    <plugin
+      filename="ignition-gazebo-diff-drive-system"
+      name="ignition::gazebo::systems::DiffDrive">
+
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+
+      <wheel_separation>0.20</wheel_separation>
+      <wheel_radius>0.04</wheel_radius>
+
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+
+      <odom_publish_frequency>30</odom_publish_frequency>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration>
+    </plugin>
+  </gazebo>
+
+</robot>
+
